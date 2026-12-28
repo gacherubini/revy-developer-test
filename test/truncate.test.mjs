@@ -12,6 +12,11 @@ test("truncate leaves text that fits unchanged", () => {
   assert.equal(truncate("", 4), "");
 });
 
+test("truncate never leaves half an emoji before the ellipsis", () => {
+  assert.equal(truncate("ok 😀 fim", 5), "ok …");
+  assert.equal(truncate("ok 😀 fim", 6), "ok 😀…");
+});
+
 test("truncate returns nothing when max leaves no room", () => {
   assert.equal(truncate("abcdef", 0), "");
 });
