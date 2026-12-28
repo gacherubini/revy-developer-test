@@ -19,3 +19,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - uses: actions/checkout@v5
+        with:
+          ref: ci-rules
+          path: .shared
+      - run: node --test .shared/rules/*.test.mjs
